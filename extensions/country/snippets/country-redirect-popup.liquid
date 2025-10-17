@@ -1,0 +1,1632 @@
+{% liquid
+  assign design_style = 'classic'
+  assign auto_show = true
+  assign delay_seconds = 1
+  assign primary_color = '#2563eb'
+  assign secondary_color = '#111827'
+  assign button_background_color = '#ffffff'
+  assign button_text_color = '#111827'
+  assign button_border_color = '#d1d5db'
+  assign header_image = blank
+  assign header_image_position = 'right'
+  assign header_image_max_width = 220
+  assign heading_text = '🌍 Choose Your Region'
+  assign subheading_text = 'Select your country to get the best shopping experience'
+
+  if block and block.settings
+    assign design_style = block.settings.design_style | default: 'classic'
+
+    if block.settings.heading_text != blank
+      assign heading_text = block.settings.heading_text
+    endif
+
+    if block.settings.subheading_text != blank
+      assign subheading_text = block.settings.subheading_text
+    endif
+
+    if block.settings.auto_show != nil
+      assign auto_show = block.settings.auto_show
+    endif
+
+    if block.settings.delay_seconds != blank
+      assign delay_seconds = block.settings.delay_seconds
+    endif
+
+    if block.settings.primary_color != blank
+      assign primary_color = block.settings.primary_color
+    endif
+
+    if block.settings.secondary_color != blank
+      assign secondary_color = block.settings.secondary_color
+    endif
+
+    if block.settings.button_background_color != blank
+      assign button_background_color = block.settings.button_background_color
+    endif
+
+    if block.settings.button_text_color != blank
+      assign button_text_color = block.settings.button_text_color
+    endif
+
+    if block.settings.button_border_color != blank
+      assign button_border_color = block.settings.button_border_color
+    endif
+
+    if block.settings.header_image != blank
+      assign header_image = block.settings.header_image
+    endif
+
+    if block.settings.header_image_position != blank
+      assign header_image_position = block.settings.header_image_position
+    endif
+
+    if block.settings.header_image_max_width != blank
+      assign header_image_max_width = block.settings.header_image_max_width
+    endif
+  endif
+
+  assign primary_hover_color = primary_color | color_darken: 12
+  assign primary_focus_ring_color = primary_color | color_lighten: 40
+  assign secondary_button_background_color = secondary_color | color_lighten: 68
+  assign secondary_button_hover_color = secondary_color | color_lighten: 58
+  assign select_background_color = button_background_color
+  assign select_text_color = button_text_color
+  assign select_border_color = button_border_color
+  assign select_focus_ring_color = primary_color
+  assign button_hover_background_color = button_background_color | color_lighten: 8
+  assign button_hover_border_color = primary_color
+  assign button_focus_ring_color = primary_color
+  assign button_subtext_color = button_text_color | color_lighten: 25
+  assign button_icon_color = primary_color
+  assign highlight_background_color = primary_color | color_lighten: 76
+  assign highlight_border_color = primary_color | color_lighten: 60
+  assign highlight_text_color = primary_color | color_darken: 10
+
+  if block and block.settings
+    if block.settings.select_background_color != blank
+      assign select_background_color = block.settings.select_background_color
+    endif
+
+    if block.settings.select_text_color != blank
+      assign select_text_color = block.settings.select_text_color
+    endif
+
+    if block.settings.select_border_color != blank
+      assign select_border_color = block.settings.select_border_color
+    endif
+
+    if block.settings.select_focus_ring_color != blank
+      assign select_focus_ring_color = block.settings.select_focus_ring_color
+    endif
+
+    if block.settings.button_hover_background_color != blank
+      assign button_hover_background_color = block.settings.button_hover_background_color
+    endif
+
+    if block.settings.button_hover_border_color != blank
+      assign button_hover_border_color = block.settings.button_hover_border_color
+    endif
+
+    if block.settings.button_focus_ring_color != blank
+      assign button_focus_ring_color = block.settings.button_focus_ring_color
+    endif
+
+    if block.settings.button_subtext_color != blank
+      assign button_subtext_color = block.settings.button_subtext_color
+    endif
+
+    if block.settings.button_icon_color != blank
+      assign button_icon_color = block.settings.button_icon_color
+    endif
+
+    if block.settings.highlight_background_color != blank
+      assign highlight_background_color = block.settings.highlight_background_color
+    endif
+
+    if block.settings.highlight_border_color != blank
+      assign highlight_border_color = block.settings.highlight_border_color
+    endif
+
+    if block.settings.highlight_text_color != blank
+      assign highlight_text_color = block.settings.highlight_text_color
+    endif
+  endif
+
+  assign select_focus_ring_shadow = select_focus_ring_color | append: '33'
+  assign button_focus_ring_shadow = button_focus_ring_color | append: '33'
+  assign button_hover_border_red = button_hover_border_color | color_extract: 'red'
+  assign button_hover_border_green = button_hover_border_color | color_extract: 'green'
+  assign button_hover_border_blue = button_hover_border_color | color_extract: 'blue'
+  assign button_hover_shadow_color = 'rgba('
+  assign button_hover_shadow_color = button_hover_shadow_color | append: button_hover_border_red | append: ', '
+  assign button_hover_shadow_color = button_hover_shadow_color | append: button_hover_border_green | append: ', '
+  assign button_hover_shadow_color = button_hover_shadow_color | append: button_hover_border_blue | append: ', 0.18)'
+  assign header_image_class = ''
+  assign header_image_alt = 'Country redirect illustration'
+  assign header_image_src = ''
+  assign header_image_style = ''
+  assign has_side_image = false
+
+  if header_image != blank
+    assign header_image_src = header_image | image_url: width: 720
+    assign header_image_style = 'max-width: ' | append: header_image_max_width | append: 'px;'
+
+    if header_image_position == 'top'
+      assign header_image_class = ' has-image image-top'
+    else
+      assign has_side_image = true
+    endif
+
+    if header_image.alt != blank
+      assign header_image_alt = header_image.alt
+    endif
+  endif
+%}
+
+<style>
+  /* Popup Overlay */
+  .country-redirect-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 9998;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .country-redirect-overlay[data-design="minimal"] {
+    background-color: rgba(15, 23, 42, 0.32);
+  }
+
+  .country-redirect-overlay.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Popup Container */
+  .country-redirect-popup {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    max-width: clamp(520px, 90vw, 720px);
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+    animation: slideUp 0.3s ease;
+    padding: 0;
+    transition: background 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .country-redirect-popup.design-classic {
+    background: #ffffff;
+  }
+
+  .country-redirect-popup.design-modern-gradient {
+    background: linear-gradient(135deg, #1a73e8 0%, #6b9ff8 45%, #8ec5ff 100%);
+    color: #ffffff;
+    box-shadow: 0 20px 60px rgba(26, 115, 232, 0.35);
+  }
+
+  .country-redirect-popup.design-modern-gradient .country-redirect-header,
+  .country-redirect-popup.design-modern-gradient .country-redirect-body {
+    background: transparent;
+  }
+
+  .country-redirect-popup.design-modern-gradient .country-redirect-header h2,
+  .country-redirect-popup.design-modern-gradient .country-redirect-header p,
+  .country-redirect-popup.design-modern-gradient .country-select-wrapper label {
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .country-redirect-popup.design-modern-gradient .country-select-wrapper select {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+
+  .country-redirect-popup.design-modern-gradient .country-redirect-btn-primary {
+    background: #ffffff;
+    color: #1557b0;
+  }
+
+  .country-redirect-popup.design-modern-gradient .country-redirect-btn-secondary {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+  }
+
+  .country-redirect-popup.design-modern-gradient .country-button {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.45);
+    color: rgba(255, 255, 255, 0.92);
+    --country-button-primary-color: #ffffff;
+  }
+
+  .country-redirect-popup.design-modern-gradient .country-button:hover {
+    border-color: rgba(255, 255, 255, 0.75);
+  }
+
+  .country-redirect-popup.design-modern-gradient .country-button .country-arrow {
+    color: #ffffff;
+  }
+
+  .country-redirect-popup.design-glass {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 24px 70px rgba(15, 23, 42, 0.3);
+    backdrop-filter: blur(18px);
+  }
+
+  .country-redirect-popup.design-glass .country-redirect-header,
+  .country-redirect-popup.design-glass .country-redirect-body {
+    background: transparent;
+  }
+
+  .country-redirect-popup.design-dark {
+    background: #111827;
+    color: #f9fafb;
+    box-shadow: 0 24px 70px rgba(8, 15, 26, 0.8);
+    border: 1px solid rgba(37, 99, 235, 0.35);
+  }
+
+  .country-redirect-overlay[data-design="dark"] {
+    background-color: rgba(6, 13, 23, 0.88);
+  }
+
+  .country-redirect-popup.design-dark .country-redirect-header {
+    background: #111827;
+    border-bottom: 1px solid rgba(59, 130, 246, 0.25);
+  }
+
+  .country-redirect-popup.design-dark .country-redirect-header h2,
+  .country-redirect-popup.design-dark .country-redirect-header p,
+  .country-redirect-popup.design-dark .country-select-wrapper label {
+    color: rgba(248, 250, 252, 0.92);
+  }
+
+  .country-redirect-popup.design-dark .country-select-wrapper select {
+    background: rgba(30, 41, 59, 0.7);
+    border-color: rgba(59, 130, 246, 0.5);
+    color: #f9fafb;
+  }
+
+  .country-redirect-popup.design-dark .country-redirect-btn-primary {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+  }
+
+  .country-redirect-popup.design-dark .country-redirect-btn-secondary {
+    background: rgba(30, 41, 59, 0.7);
+    color: #e5e7eb;
+  }
+
+  .country-redirect-popup.design-dark .country-button {
+    background: rgba(17, 24, 39, 0.85);
+    border-color: rgba(59, 130, 246, 0.35);
+    color: #f9fafb;
+    --country-button-primary-color: #60a5fa;
+  }
+
+  .country-redirect-popup.design-minimal {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, 0.12);
+  }
+
+  .country-redirect-popup.design-minimal .country-redirect-header {
+    border-bottom: 1px solid #edf1f7;
+  }
+
+  .country-redirect-popup.design-minimal .country-redirect-btn-secondary {
+    background: transparent;
+    border: 1px solid #d1d5db;
+  }
+
+  .country-redirect-popup.design-minimal .country-button {
+    background: #ffffff;
+    border-color: #e5e7eb;
+    color: #111827;
+  }
+
+  .country-redirect-popup.design-split {
+    border: none;
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .country-redirect-popup.design-split::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 58%;
+    left: 0;
+    background: linear-gradient(135deg, #34d399, #059669);
+    z-index: 0;
+  }
+
+  @media (max-width: 767px) {
+    .country-redirect-popup.design-split::before {
+      right: 0;
+      bottom: 62%;
+    }
+  }
+
+  .country-redirect-popup.design-split .country-redirect-header,
+  .country-redirect-popup.design-split .country-redirect-body {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+  }
+
+  .country-redirect-popup.design-split .country-redirect-header {
+    border-bottom: none;
+  }
+
+  .country-redirect-popup.design-vibrant {
+    background: linear-gradient(135deg, #f97316 0%, #ec4899 55%, #6366f1 100%);
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 25px 70px rgba(99, 102, 241, 0.35);
+  }
+
+  .country-redirect-popup.design-vibrant .country-redirect-header,
+  .country-redirect-popup.design-vibrant .country-redirect-body {
+    background: transparent;
+  }
+
+  .country-redirect-popup.design-vibrant .country-redirect-header h2,
+  .country-redirect-popup.design-vibrant .country-redirect-header p,
+  .country-redirect-popup.design-vibrant .country-select-wrapper label {
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .country-redirect-popup.design-vibrant .country-redirect-btn-primary {
+    background: #ffffff;
+    color: #7c3aed;
+  }
+
+  .country-redirect-popup.design-vibrant .country-redirect-btn-secondary {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+  }
+
+  .country-redirect-popup.design-elevated {
+    background: #ffffff;
+    border: 1px solid rgba(99, 102, 241, 0.15);
+    box-shadow:
+      0 18px 40px rgba(17, 24, 39, 0.18),
+      0 0 0 1px rgba(99, 102, 241, 0.08);
+  }
+
+  .country-redirect-popup.design-elevated .country-redirect-header {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(79, 70, 229, 0.05));
+  }
+
+  .country-button-collection {
+    display: none;
+  }
+
+  .country-button {
+    border: none;
+    background: transparent;
+    padding: 0;
+  }
+
+  .country-button.is-disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .country-redirect-popup.design-button-grid,
+  .country-redirect-popup.design-button-pill {
+    max-width: 640px;
+  }
+
+  .country-redirect-popup.design-button-grid .country-redirect-header,
+  .country-redirect-popup.design-button-pill .country-redirect-header {
+    border-bottom: none;
+    padding-bottom: 16px;
+  }
+
+  .country-redirect-popup.design-button-grid .country-select-wrapper,
+  .country-redirect-popup.design-button-pill .country-select-wrapper {
+    display: none;
+  }
+
+  .country-redirect-popup.design-button-grid .country-redirect-actions,
+  .country-redirect-popup.design-button-pill .country-redirect-actions {
+    display: none;
+  }
+
+  .country-button-collection {
+    display: none;
+  }
+
+  .country-redirect-popup.design-button-grid .country-button-collection,
+  .country-redirect-popup.design-button-pill .country-button-collection {
+    display: grid;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .country-redirect-popup.design-button-grid .country-button-collection {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+
+  .country-redirect-popup.design-button-pill .country-button-collection {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+
+  .country-redirect-popup.design-button-grid .country-button,
+  .country-redirect-popup.design-button-pill .country-button {
+    padding: 14px 18px;
+    border: 1px solid {{ button_border_color }};
+    border-radius: 10px;
+    background: {{ button_background_color }};
+    color: {{ button_text_color }};
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .country-redirect-popup.design-button-grid .country-button:hover,
+  .country-redirect-popup.design-button-pill .country-button:hover {
+    border-color: {{ button_hover_border_color }};
+    background: {{ button_hover_background_color }};
+    box-shadow: 0 8px 20px {{ button_hover_shadow_color }};
+  }
+
+  .country-redirect-popup.design-button-grid .country-button:focus-visible,
+  .country-redirect-popup.design-button-pill .country-button:focus-visible {
+    outline: 3px solid {{ button_focus_ring_shadow }};
+    outline-offset: 2px;
+  }
+
+  .country-redirect-popup.design-button-grid .country-button .country-label,
+  .country-redirect-popup.design-button-pill .country-button .country-label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .country-redirect-popup.design-button-grid .country-button .country-label strong,
+  .country-redirect-popup.design-button-pill .country-button .country-label strong {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--country-button-text, #111827);
+  }
+
+  .country-redirect-popup.design-button-grid .country-button .country-label span,
+  .country-redirect-popup.design-button-pill .country-button .country-label span {
+    font-size: 13px;
+    color: var(--country-button-subtext, #6b7280);
+  }
+
+  .country-redirect-popup.design-button-grid .country-button .country-arrow,
+  .country-redirect-popup.design-button-pill .country-button .country-arrow {
+    font-size: 16px;
+    color: {{ button_icon_color }};
+    transition: transform 0.2s ease;
+  }
+
+  .country-redirect-popup.design-button-grid .country-button:hover {
+    background: {{ button_hover_background_color }};
+  }
+
+  .country-redirect-popup.design-button-grid .country-button:hover .country-arrow,
+  .country-redirect-popup.design-button-pill .country-button:hover .country-arrow {
+    transform: translateX(4px);
+  }
+
+  .country-redirect-popup.design-button-pill .country-button {
+    border-radius: 9999px;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .country-redirect-popup.design-button-pill .country-button .country-arrow {
+    display: none;
+  }
+
+  .country-empty-state {
+    margin-top: 16px;
+    padding: 16px;
+    background: #f3f4f6;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 14px;
+    color: #6b7280;
+  }
+
+  /* Popup Header */
+  .country-redirect-header {
+    padding: 24px;
+    border-bottom: 1px solid #e8eaed;
+    position: sticky;
+    top: 0;
+    background: #ffffff;
+    z-index: 1;
+    border-radius: 16px 16px 0 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .country-redirect-header-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .country-redirect-header-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-right: 48px;
+  }
+
+  .country-redirect-header.has-image {
+    gap: 20px;
+  }
+
+  .country-redirect-header.has-image .country-redirect-header-content {
+    margin-right: 0;
+  }
+
+  .country-redirect-header.has-image.image-top {
+    align-items: center;
+    text-align: center;
+  }
+
+  .country-redirect-header.has-image.image-top .country-redirect-header-content {
+    align-items: center;
+  }
+
+  .country-redirect-header-wrapper.has-image-side {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .country-redirect-header-wrapper.has-image-side.image-right {
+    grid-template-columns: 1fr auto;
+  }
+
+  .country-redirect-header {
+    padding: 24px;
+    border-bottom: 1px solid #e8eaed;
+    position: sticky;
+    top: 0;
+    background: #ffffff;
+    z-index: 1;
+    border-radius: 16px 16px 0 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .country-redirect-header.has-image.image-left,
+  .country-redirect-header.has-image.image-right {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .country-redirect-header.has-image.image-left {
+    padding-left: 0;
+  }
+
+  .country-redirect-header.has-image.image-right {
+    padding-right: 0;
+  }
+
+  .country-redirect-header-wrapper.has-image-side .country-redirect-header-content {
+    margin-right: 0;
+  }
+
+  .country-redirect-header-media {
+    flex-shrink: 0;
+    width: clamp(140px, 32%, 220px);
+    display: flex;
+  }
+
+  .country-redirect-header-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+
+  .country-redirect-header.has-image.image-left .country-redirect-header-media,
+  .country-redirect-header.has-image.image-right .country-redirect-header-media {
+    width: clamp(180px, 45%, 260px);
+    height: 100%;
+    align-self: stretch;
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .country-redirect-header.has-image.image-left .country-redirect-header-media img,
+  .country-redirect-header.has-image.image-right .country-redirect-header-media img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .country-redirect-header.has-image.image-top .country-redirect-header-media {
+    width: 100%;
+    max-width: 260px;
+  }
+
+  .country-redirect-header.has-image.image-top .country-redirect-header-media img {
+    margin: 0 auto;
+    max-height: 180px;
+    object-fit: contain;
+  }
+
+  .country-redirect-header h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    color: #202124;
+  }
+
+  .country-redirect-header p {
+    margin: 0;
+    font-size: 14px;
+    color: #5f6368;
+    line-height: 1.5;
+  }
+
+  /* Close Button */
+  .country-redirect-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    font-size: 28px;
+    color: #5f6368;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    padding: 0;
+    line-height: 1;
+  }
+
+  .country-redirect-close:hover {
+    background: #f1f3f4;
+    color: #202124;
+  }
+
+  /* Popup Body */
+  .country-redirect-body {
+    padding: 24px;
+  }
+
+  /* Country Selection */
+  .country-select-wrapper {
+    margin-bottom: 20px;
+  }
+
+  .country-select-wrapper label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 14px;
+    color: #202124;
+  }
+
+  .country-select-wrapper select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid {{ select_border_color }};
+    border-radius: 8px;
+    font-size: 14px;
+    color: {{ select_text_color }};
+    background-color: {{ select_background_color }};
+    cursor: pointer;
+    transition: all 0.2s ease;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%235f6368' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 40px;
+  }
+
+  .country-redirect-popup.design-modern-gradient .country-select-wrapper select,
+  .country-redirect-popup.design-dark .country-select-wrapper select,
+  .country-redirect-popup.design-vibrant .country-select-wrapper select,
+  .country-redirect-popup.design-glass .country-select-wrapper select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23ffffff' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  }
+
+  .country-select-wrapper select:hover {
+    border-color: {{ button_hover_border_color }};
+  }
+
+  .country-select-wrapper select:focus {
+    outline: none;
+    border-color: {{ button_hover_border_color }};
+    box-shadow: 0 0 0 3px {{ select_focus_ring_color }}33;
+  }
+
+  /* Selected Country Info */
+  .selected-country-info {
+    background: {{ highlight_background_color }};
+    border: 1px solid {{ highlight_border_color }};
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 20px;
+    display: none;
+  }
+
+  .selected-country-info.active {
+    display: block;
+  }
+
+  .selected-country-info h3 {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: {{ highlight_text_color }};
+  }
+
+  .selected-country-info p {
+    margin: 0;
+    font-size: 14px;
+    color: {{ highlight_text_color }};
+    line-height: 1.5;
+  }
+
+  .redirect-url-display {
+    background: {{ button_background_color }};
+    border: 1px solid {{ button_border_color }};
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: {{ button_text_color }};
+    word-break: break-all;
+    font-family: monospace;
+  }
+
+  /* Action Buttons */
+  .country-redirect-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .country-redirect-btn {
+    flex: 1;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+  }
+
+  .country-redirect-btn-primary {
+    background: var(--country-primary-color, #2563eb);
+    color: #ffffff;
+  }
+
+  .country-redirect-btn-primary:hover:not(:disabled) {
+    background: var(--country-primary-hover, #1d4ed8);
+    box-shadow: 0 2px 8px rgba(26, 115, 232, 0.3);
+  }
+
+  .country-redirect-btn-primary:focus-visible {
+    outline: 3px solid var(--country-primary-focus-ring, rgba(37, 99, 235, 0.45));
+    outline-offset: 2px;
+  }
+
+  .country-redirect-btn-primary:disabled {
+    background: #dadce0;
+    color: #80868b;
+    cursor: not-allowed;
+  }
+
+  .country-redirect-btn-secondary {
+    background: var(--country-secondary-background, #eef2ff);
+    color: var(--country-secondary-color, #3730a3);
+  }
+
+  .country-redirect-btn-secondary:hover {
+    background: var(--country-secondary-hover, #e0e7ff);
+  }
+
+  /* Animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      transform: translateY(50px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .country-redirect-popup {
+      max-width: 95%;
+      max-height: 90vh;
+    }
+
+    .country-redirect-header h2 {
+      font-size: 20px;
+    }
+
+    .country-redirect-actions {
+      flex-direction: column;
+    }
+  }
+
+  /* Don't show popup if already redirected */
+  .country-redirect-hidden {
+    display: none !important;
+  }
+</style>
+
+<div id="countryRedirectOverlay" class="country-redirect-overlay" data-design="{{ design_style }}">
+  <div class="country-redirect-popup design-{{ design_style }}"
+       style="--country-primary-color: {{ primary_color }}; --country-primary-hover: {{ primary_hover_color }}; --country-primary-focus-ring: {{ primary_focus_ring_color }}; --country-primary-focus-shadow: {{ primary_focus_ring_color }}33; --country-secondary-color: {{ secondary_color }}; --country-secondary-background: {{ secondary_button_background_color }}; --country-secondary-hover: {{ secondary_button_hover_color }}; --country-button-background: {{ button_background_color }}; --country-button-hover-background: {{ button_hover_background_color }}; --country-button-text: {{ button_text_color }}; --country-button-subtext: {{ button_subtext_color }}; --country-button-border-color: {{ button_border_color }}; --country-button-hover-border: {{ button_hover_border_color }}; --country-button-focus-ring: {{ button_focus_ring_shadow }}; --country-button-icon-color: {{ button_icon_color }}; --country-highlight-background: {{ highlight_background_color }}; --country-highlight-border: {{ highlight_border_color }}; --country-highlight-text: {{ highlight_text_color }}; --country-select-background: {{ select_background_color }}; --country-select-text: {{ select_text_color }}; --country-select-border: {{ select_border_color }}; --country-select-focus-ring: {{ select_focus_ring_shadow }};">
+    <div class="country-redirect-header{{ header_image_class }}">
+      <button class="country-redirect-close" onclick="closeCountryRedirectPopup()" aria-label="Close">×</button>
+      {% if header_image_src != blank %}
+        <div class="country-redirect-header-media">
+          <img src="{{ header_image_src }}" alt="{{ header_image_alt | escape }}" loading="lazy" />
+        </div>
+      {% endif %}
+      <div class="country-redirect-header-content">
+        {% if heading_text != blank %}
+          <h2>{{ heading_text }}</h2>
+        {% endif %}
+        {% if subheading_text != blank %}
+          <p>{{ subheading_text }}</p>
+        {% endif %}
+      </div>
+    </div>
+    
+    <div class="country-redirect-body">
+      <div class="country-select-wrapper">
+        <label for="countrySelect">Select Country:</label>
+        <select id="countrySelect" onchange="updateSelectedCountry()">
+          <option value="">-- Select a country --</option>
+        </select>
+      </div>
+
+      <div class="country-redirect-actions">
+        <button class="country-redirect-btn country-redirect-btn-secondary" onclick="closeCountryRedirectPopup()">
+          Stay Here
+        </button>
+        <button id="redirectBtn" class="country-redirect-btn country-redirect-btn-primary" onclick="redirectToCountry()" disabled>
+          Go to Selected Country
+        </button>
+      </div>
+
+      <div id="countryButtonCollection" class="country-button-collection" role="list"></div>
+      <div id="countryButtonsEmpty" class="country-empty-state" hidden>
+        Configure redirect rules to show country-specific destinations.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  const DESIGN_STYLE = {{ design_style | json }};
+  const AUTO_SHOW_POPUP = {{ auto_show | json }};
+  const DELAY_SECONDS = {{ delay_seconds | json }};
+  const IS_BUTTON_STYLE = DESIGN_STYLE === 'button-grid' || DESIGN_STYLE === 'button-pill';
+
+  const METAFIELD_NAMESPACE = 'redirect_rules';
+  const METAFIELD_KEY = 'country_redirects';
+  const AUTO_REDIRECT_METAFIELD_KEY = 'auto_redirect_enabled';
+  const MARKETS_METAFIELD_KEY = 'shopify_markets_enabled';
+  const COOKIE_NAME = 'country_redirect_dismissed';
+  const COOKIE_DAYS = 7;
+
+  const AUTO_REDIRECT_METAFIELD_RAW = {{ shop.metafields.redirect_rules.auto_redirect_enabled.value | default: "false" | json }};
+  const VISITOR_COUNTRY = {{ request.country.iso_code | default: "" | json }};
+  const LOCALIZATION_COUNTRY = {{ localization.country.iso_code | default: "" | json }};
+
+  let redirectRules = [];
+  let marketsEnabled = false;
+  let shopifyMarkets = [];
+  let selectedCountryData = null;
+  let autoRedirectEnabled = normalizeBoolean(AUTO_REDIRECT_METAFIELD_RAW);
+
+  // Check if user has already dismissed the popup
+  function getCookie(name) {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if (parts.length === 2) return parts.pop().split(';').shift();
+    return null;
+  }
+
+  function setCookie(name, value, days) {
+    const date = new Date();
+    date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+    const expires = `expires=${date.toUTCString()}`;
+    document.cookie = `${name}=${value};${expires};path=/`;
+  }
+
+  function normalizeBoolean(value) {
+    if (typeof value === 'boolean') {
+      return value;
+    }
+
+    if (typeof value === 'number') {
+      return value === 1;
+    }
+
+    if (typeof value === 'string') {
+      const normalized = value.trim().toLowerCase();
+      if (['true', '1', 'yes', 'on'].includes(normalized)) {
+        return true;
+      }
+      if (['false', '0', 'no', 'off'].includes(normalized)) {
+        return false;
+      }
+    }
+
+    if (value && typeof value === 'object') {
+      if (typeof value.value !== 'undefined') {
+        return normalizeBoolean(value.value);
+      }
+    }
+
+    return false;
+  }
+
+  // Fetch metafield data
+  async function fetchRedirectData() {
+    try {
+      console.log('Fetching from Storefront API...');
+      // Fetch shop metafields using Storefront API
+      const response = await fetch('/api/2024-01/graphql.json', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Shopify-Storefront-Access-Token': '{{ shop.metafields.redirect_rules.storefront_token | default: "" }}'
+        },
+        body: JSON.stringify({
+          query: `{
+            shop {
+              metafield(namespace: "${METAFIELD_NAMESPACE}", key: "${METAFIELD_KEY}") {
+                value
+              }
+              autoRedirectMetafield: metafield(namespace: "${METAFIELD_NAMESPACE}", key: "${AUTO_REDIRECT_METAFIELD_KEY}") {
+                value
+              }
+              marketsMetafield: metafield(namespace: "${METAFIELD_NAMESPACE}", key: "${MARKETS_METAFIELD_KEY}") {
+                value
+              }
+            }
+          }`
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to fetch redirect data');
+      }
+
+      const data = await response.json();
+      console.log('API Response:', data);
+      
+      if (data.data && data.data.shop) {
+        // Parse redirect rules
+        if (data.data.shop.metafield && data.data.shop.metafield.value) {
+          try {
+            redirectRules = JSON.parse(data.data.shop.metafield.value);
+          } catch (e) {
+            console.error('Error parsing redirect rules:', e);
+            redirectRules = [];
+          }
+        }
+
+        // Parse auto redirect flag
+        if (data.data.shop.autoRedirectMetafield && typeof data.data.shop.autoRedirectMetafield.value !== 'undefined') {
+          autoRedirectEnabled = normalizeBoolean(data.data.shop.autoRedirectMetafield.value);
+        }
+
+        // Parse markets enabled flag
+        if (data.data.shop.marketsMetafield && data.data.shop.marketsMetafield.value) {
+          try {
+            marketsEnabled = JSON.parse(data.data.shop.marketsMetafield.value) === true;
+          } catch (e) {
+            marketsEnabled = false;
+          }
+        }
+      }
+
+      // Fetch Shopify Markets if enabled
+      if (marketsEnabled) {
+        await fetchShopifyMarkets();
+      }
+
+      return true;
+    } catch (error) {
+      console.error('Error fetching redirect data:', error);
+      // Fallback to liquid variables
+      console.log('Falling back to Liquid variables...');
+      loadFromLiquid();
+      return false;
+    }
+  }
+
+  // Fallback: Load data from Liquid variables
+  function loadFromLiquid() {
+    try {
+      const rulesDataRaw = {{ shop.metafields.redirect_rules.country_redirects.value | default: "[]" | json }};
+
+      if (Array.isArray(rulesDataRaw)) {
+        redirectRules = rulesDataRaw;
+      } else if (typeof rulesDataRaw === 'string' && rulesDataRaw.trim().length > 0) {
+        try {
+          const parsedRules = JSON.parse(rulesDataRaw);
+          redirectRules = Array.isArray(parsedRules) ? parsedRules : [];
+        } catch (parseError) {
+          console.error('Error parsing redirect rules from liquid string:', parseError);
+          redirectRules = [];
+        }
+      } else {
+        redirectRules = [];
+      }
+    } catch (e) {
+      console.error('Error loading redirect rules from liquid:', e);
+      redirectRules = [];
+    }
+
+    try {
+      autoRedirectEnabled = normalizeBoolean({{ shop.metafields.redirect_rules.auto_redirect_enabled.value | default: "false" | json }});
+    } catch (e) {
+      console.error('Error loading auto redirect flag from liquid:', e);
+    }
+
+    try {
+      const marketsDataRaw = {{ shop.metafields.redirect_rules.shopify_markets_enabled.value | default: "false" | json }};
+
+      if (typeof marketsDataRaw === 'boolean') {
+        marketsEnabled = marketsDataRaw;
+      } else if (typeof marketsDataRaw === 'string') {
+        marketsEnabled = marketsDataRaw === 'true';
+      } else {
+        marketsEnabled = false;
+      }
+    } catch (e) {
+      marketsEnabled = false;
+    }
+
+    if (marketsEnabled) {
+      loadShopifyMarketsFromLiquid();
+    }
+  }
+
+  // Fetch Shopify Markets
+  async function fetchShopifyMarkets() {
+    try {
+      const response = await fetch('/api/2024-01/graphql.json', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Shopify-Storefront-Access-Token': '{{ shop.metafields.redirect_rules.storefront_token | default: "" }}'
+        },
+        body: JSON.stringify({
+          query: `{
+            markets(first: 50) {
+              edges {
+                node {
+                  id
+                  name
+                  handle
+                  primary
+                  regions(first: 50) {
+                    edges {
+                      node {
+                        ... on MarketRegionCountry {
+                          code
+                          name
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }`
+        })
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        if (data.data && data.data.markets) {
+          shopifyMarkets = data.data.markets.edges.map(edge => edge.node);
+        }
+      }
+    } catch (error) {
+      console.error('Error fetching Shopify Markets:', error);
+      loadShopifyMarketsFromLiquid();
+    }
+  }
+
+  // Load Shopify Markets from Liquid
+  function loadShopifyMarketsFromLiquid() {
+    // This would need to be populated via liquid if available
+    shopifyMarkets = [];
+  }
+
+  function sanitizeUrl(rawUrl) {
+    if (!rawUrl || rawUrl === 'undefined' || rawUrl === 'null') {
+      return '';
+    }
+    return rawUrl.trim().replace(/([^:]\/)\/+/g, '$1');
+  }
+
+  function buildFinalUrl(baseUrl, preserveRelative) {
+    let sanitizedBase = sanitizeUrl(baseUrl);
+    if (!sanitizedBase) {
+      return '';
+    }
+
+    if (preserveRelative) {
+      const relative = window.location.pathname + window.location.search;
+      const normalizedRelative = relative.startsWith('/') ? relative : `/${relative}`;
+      sanitizedBase = sanitizedBase.replace(/\/+$/, '') + normalizedRelative;
+    }
+
+    return sanitizeUrl(sanitizedBase);
+  }
+
+  function isUrlUsable(url) {
+    if (!url) {
+      return false;
+    }
+
+    const normalized = url.toLowerCase();
+    const invalidUrls = new Set(['/', 'https://accounts.google.com/?pb=0']);
+    return !invalidUrls.has(normalized);
+  }
+
+  function findRuleForCountry(countryCode) {
+    if (!countryCode || !Array.isArray(redirectRules)) {
+      return null;
+    }
+
+    const normalizedCode = countryCode.toUpperCase();
+
+    for (const rule of redirectRules) {
+      if (!rule || !rule.enabled || !Array.isArray(rule.countries)) {
+        continue;
+      }
+
+      if (rule.countries.some(code => String(code).toUpperCase() === normalizedCode) && isUrlUsable(rule.url)) {
+        return {
+          code: normalizedCode,
+          url: rule.url,
+          preserveRelative: normalizeBoolean(rule.preserveRelative)
+        };
+      }
+    }
+
+    return null;
+  }
+
+  function hasRealRedirectRules() {
+    if (!Array.isArray(redirectRules)) {
+      return false;
+    }
+
+    return redirectRules.some(rule => {
+      if (!rule || !rule.enabled || !Array.isArray(rule.countries) || rule.countries.length === 0) {
+        return false;
+      }
+
+      if (!isUrlUsable(rule.url)) {
+        return false;
+      }
+
+      return rule.url !== 'https://example.com';
+    });
+  }
+
+  // Get all available countries for redirect
+  function getAvailableCountries() {
+    const countries = new Map();
+
+    // Add countries from redirect rules (priority)
+    if (Array.isArray(redirectRules)) {
+      redirectRules.forEach(rule => {
+        if (rule.enabled && Array.isArray(rule.countries)) {
+          rule.countries.forEach(countryCode => {
+            if (!countries.has(countryCode)) {
+              countries.set(countryCode, {
+                code: countryCode,
+                url: rule.url,
+                preserveRelative: rule.preserveRelative || false,
+                source: 'rule'
+              });
+            }
+          });
+        }
+      });
+    }
+
+    // Add countries from Shopify Markets (if not already in rules)
+    if (marketsEnabled && Array.isArray(shopifyMarkets)) {
+      shopifyMarkets.forEach(market => {
+        if (!market.primary && market.regions && market.regions.edges) {
+          market.regions.edges.forEach(regionEdge => {
+            const region = regionEdge.node;
+            if (region.code && !countries.has(region.code)) {
+              countries.set(region.code, {
+                code: region.code,
+                name: region.name,
+                url: `/${market.handle}`,
+                source: 'market',
+                marketName: market.name
+              });
+            }
+          });
+        }
+      });
+    }
+
+    return Array.from(countries.values());
+  }
+
+  // Get country name
+  const FALLBACK_COUNTRY_NAMES = {
+    'US': 'United States', 'CA': 'Canada', 'GB': 'United Kingdom', 'AU': 'Australia',
+    'DE': 'Germany', 'FR': 'France', 'IT': 'Italy', 'ES': 'Spain', 'NL': 'Netherlands',
+    'BE': 'Belgium', 'AT': 'Austria', 'CH': 'Switzerland', 'SE': 'Sweden', 'NO': 'Norway',
+    'DK': 'Denmark', 'FI': 'Finland', 'IE': 'Ireland', 'PT': 'Portugal', 'GR': 'Greece',
+    'PL': 'Poland', 'CZ': 'Czech Republic', 'HU': 'Hungary', 'RO': 'Romania', 'BG': 'Bulgaria',
+    'JP': 'Japan', 'CN': 'China', 'KR': 'South Korea', 'IN': 'India', 'SG': 'Singapore',
+    'MY': 'Malaysia', 'TH': 'Thailand', 'ID': 'Indonesia', 'PH': 'Philippines', 'VN': 'Vietnam',
+    'HK': 'Hong Kong', 'TW': 'Taiwan', 'MX': 'Mexico', 'BR': 'Brazil', 'AR': 'Argentina',
+    'CL': 'Chile', 'CO': 'Colombia', 'PE': 'Peru', 'ZA': 'South Africa', 'EG': 'Egypt',
+    'NG': 'Nigeria', 'KE': 'Kenya', 'NZ': 'New Zealand', 'RU': 'Russia', 'TR': 'Turkey',
+    'SA': 'Saudi Arabia', 'AE': 'United Arab Emirates', 'IL': 'Israel', 'PK': 'Pakistan',
+    'AF': 'Afghanistan'
+  };
+
+  const preferredLocale = document.documentElement.lang || navigator.language || 'en';
+  const REGION_DISPLAY_NAMES = (typeof Intl !== 'undefined' && typeof Intl.DisplayNames === 'function')
+    ? new Intl.DisplayNames([preferredLocale, 'en'], { type: 'region' })
+    : null;
+
+  function getCountryName(countryCode) {
+    const normalizedCode = (countryCode || '').toUpperCase();
+
+    if (REGION_DISPLAY_NAMES) {
+      try {
+        const localizedName = REGION_DISPLAY_NAMES.of(normalizedCode);
+        if (localizedName && localizedName !== normalizedCode) {
+          return localizedName;
+        }
+      } catch (error) {
+        // Ignore lookup errors and fall back to known list/ISO code
+      }
+    }
+
+    return FALLBACK_COUNTRY_NAMES[normalizedCode] || normalizedCode;
+  }
+
+  // Populate country dropdown
+  function buildCountryButtons(countries) {
+    const buttonsWrapper = document.getElementById('countryButtonCollection');
+    const emptyState = document.getElementById('countryButtonsEmpty');
+
+    if (!buttonsWrapper || !emptyState) {
+      return;
+    }
+
+    if (!IS_BUTTON_STYLE) {
+      buttonsWrapper.innerHTML = '';
+      buttonsWrapper.hidden = true;
+      emptyState.hidden = true;
+      return;
+    }
+
+    buttonsWrapper.innerHTML = '';
+
+    if (countries.length === 0) {
+      emptyState.hidden = false;
+      buttonsWrapper.hidden = true;
+      return;
+    }
+
+    emptyState.hidden = true;
+    buttonsWrapper.hidden = false;
+
+    countries.forEach(country => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'country-button';
+      button.setAttribute('role', 'listitem');
+      button.dataset.code = country.code;
+      button.dataset.url = country.url;
+      button.dataset.preserveRelative = country.preserveRelative;
+      button.dataset.source = country.source;
+
+      button.innerHTML = `
+        <span class="country-label">
+          <strong>${country.name || getCountryName(country.code)}</strong>
+          <span>${country.code}</span>
+        </span>
+        <span class="country-arrow">→</span>
+      `;
+
+      button.addEventListener('click', () => {
+        selectedCountryData = {
+          code: country.code,
+          name: `${getCountryName(country.code)} (${country.code})`,
+          url: country.url,
+          preserveRelative: country.preserveRelative || false,
+          source: country.source
+        };
+
+        const finalUrl = buildFinalUrl(selectedCountryData.url, selectedCountryData.preserveRelative);
+
+        if (isUrlUsable(finalUrl)) {
+          selectedCountryData.finalUrl = finalUrl;
+          redirectToCountry();
+        } else {
+          console.warn('Country button clicked but URL not usable', selectedCountryData);
+        }
+      });
+
+      buttonsWrapper.appendChild(button);
+    });
+  }
+
+  function populateCountryDropdown() {
+    const select = document.getElementById('countrySelect');
+    const countries = getAvailableCountries();
+    
+    console.log('Available countries:', countries);
+
+    if (countries.length === 0) {
+      console.log('No countries found to populate dropdown');
+      buildCountryButtons([]);
+      return false;
+    }
+
+    // Sort countries by name
+    countries.sort((a, b) => {
+      const nameA = a.name || getCountryName(a.code);
+      const nameB = b.name || getCountryName(b.code);
+      return nameA.localeCompare(nameB);
+    });
+
+    // Add options
+    if (Array.isArray(countries) && countries.length > 0) {
+      countries.forEach(country => {
+        const option = document.createElement('option');
+        option.value = country.code;
+        option.textContent = `${country.name || getCountryName(country.code)} (${country.code})`;
+        option.dataset.url = country.url;
+        option.dataset.preserveRelative = country.preserveRelative;
+        option.dataset.source = country.source;
+        select.appendChild(option);
+      });
+    }
+
+    console.log(`Populated dropdown with ${countries.length} countries`);
+
+    buildCountryButtons(countries);
+
+    return true;
+  }
+
+  // Update selected country info
+  window.updateSelectedCountry = function() {
+    const select = document.getElementById('countrySelect');
+    const selectedOption = select.options[select.selectedIndex];
+    const redirectBtn = document.getElementById('redirectBtn');
+
+    if (selectedOption.value) {
+      selectedCountryData = {
+        code: selectedOption.value,
+        name: `${getCountryName(selectedOption.value)} (${selectedOption.value})`,
+        url: selectedOption.dataset.url,
+        preserveRelative: selectedOption.dataset.preserveRelative === 'true',
+        source: selectedOption.dataset.source
+      };
+
+      const finalUrl = buildFinalUrl(selectedCountryData.url, selectedCountryData.preserveRelative);
+
+      if (isUrlUsable(finalUrl)) {
+        selectedCountryData.finalUrl = finalUrl;
+        redirectBtn.disabled = false;
+      } else {
+        selectedCountryData.finalUrl = '';
+        redirectBtn.disabled = true;
+      }
+    } else {
+      selectedCountryData = null;
+      redirectBtn.disabled = true;
+    }
+  };
+
+  // Close popup
+  window.closeCountryRedirectPopup = function() {
+    const overlay = document.getElementById('countryRedirectOverlay');
+    overlay.classList.remove('active');
+    setCookie(COOKIE_NAME, 'true', COOKIE_DAYS);
+  };
+
+  // Redirect to selected country
+  window.redirectToCountry = function() {
+    if (!selectedCountryData || !selectedCountryData.finalUrl) {
+      return;
+    }
+
+    // Set cookie to prevent showing popup again
+    setCookie(COOKIE_NAME, 'true', COOKIE_DAYS);
+    
+    // Redirect
+    window.location.href = selectedCountryData.finalUrl;
+  };
+
+  function performAutoRedirect() {
+    if (!autoRedirectEnabled) {
+      return false;
+    }
+
+    if (window.Shopify && window.Shopify.designMode) {
+      console.log('Country Redirect Popup: Skipping auto redirect in theme editor');
+      return false;
+    }
+
+    const candidates = [VISITOR_COUNTRY, LOCALIZATION_COUNTRY].filter(Boolean);
+
+    for (const candidate of candidates) {
+      const rule = findRuleForCountry(candidate);
+      if (rule) {
+        const finalUrl = buildFinalUrl(rule.url, rule.preserveRelative);
+        if (isUrlUsable(finalUrl)) {
+          selectedCountryData = {
+            code: rule.code,
+            finalUrl,
+            url: rule.url,
+            preserveRelative: rule.preserveRelative,
+            source: 'auto-redirect'
+          };
+          console.log(`Country Redirect Popup: auto redirecting for ${rule.code}`);
+          window.location.href = finalUrl;
+          return true;
+        }
+      }
+    }
+
+    console.log('Country Redirect Popup: no matching rule found for auto redirect');
+    return false;
+  }
+
+  // Show popup
+  function showPopup() {
+    const overlay = document.getElementById('countryRedirectOverlay');
+    if (overlay) {
+      overlay.classList.add('active');
+      console.log('Popup shown successfully');
+    } else {
+      console.error('Popup overlay element not found!');
+    }
+  }
+
+  function hidePopupMarkup() {
+    const overlay = document.getElementById('countryRedirectOverlay');
+    if (overlay) {
+      overlay.remove();
+    }
+  }
+
+  // Initialize
+  async function init() {
+    console.log('Country Redirect Popup: Initializing...');
+    
+    // Check if already dismissed
+    if (getCookie(COOKIE_NAME)) {
+      console.log('Country Redirect Popup: Already dismissed by user');
+      return;
+    }
+
+    // Load redirect data
+    console.log('Country Redirect Popup: Fetching redirect data...');
+    await fetchRedirectData();
+    console.log('Country Redirect Popup: Redirect rules:', redirectRules);
+    console.log('Country Redirect Popup: Markets enabled:', marketsEnabled);
+
+    // TEST MODE: Add demo countries if no rules exist
+    if (!redirectRules || redirectRules.length === 0) {
+      console.log('TEST MODE: No redirect rules found, adding demo countries...');
+      redirectRules = [
+        {
+          enabled: true,
+          countries: ['US', 'CA', 'GB', 'AU', 'IN'],
+          url: 'https://example.com',
+          preserveRelative: true
+        }
+      ];
+      console.log('TEST MODE: Demo countries added:', redirectRules);
+    }
+
+    // Perform auto redirect if enabled and possible
+    if (autoRedirectEnabled && performAutoRedirect()) {
+      hidePopupMarkup();
+      return;
+    }
+
+    if (window.Shopify && window.Shopify.designMode && autoRedirectEnabled) {
+      console.log('Country Redirect Popup: Auto redirect enabled, suppressing popup in theme editor');
+      return;
+    }
+
+    // Populate dropdown/buttons
+    const hasCountries = populateCountryDropdown();
+    console.log('Country Redirect Popup: Has countries:', hasCountries);
+
+    if (!hasCountries) {
+      document.getElementById('countryButtonsEmpty')?.removeAttribute('hidden');
+    }
+
+    if (!AUTO_SHOW_POPUP) {
+      console.log('Country Redirect Popup: Auto show disabled');
+      return;
+    }
+
+    const delay = Math.max(0, Number(DELAY_SECONDS) || 0) * 1000;
+    console.log(`Country Redirect Popup: Showing popup in ${delay}ms...`);
+    setTimeout(showPopup, delay);
+  }
+
+  // Run on page load
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+
+})();
+</script>

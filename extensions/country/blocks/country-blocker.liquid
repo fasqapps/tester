@@ -1,0 +1,275 @@
+{% liquid
+  assign heading_text = block.settings.heading_text | default: "Access restricted"
+  assign support_text = block.settings.support_text | default: ""
+  assign support_url = block.settings.support_url | default: ""
+  assign rules_value = shop.metafields.country_blocker.blocked_countries.value | default: "[]"
+%}
+
+<div
+  id="countryBlockerOverlay"
+  class="country-blocker-overlay"
+  aria-hidden="true"
+>
+  <div class="country-blocker-dialog" role="dialog" aria-modal="true" aria-labelledby="countryBlockerHeading">
+    <div class="country-blocker-card">
+      <h2 id="countryBlockerHeading" class="country-blocker-heading">{{ heading_text }}</h2>
+      <p id="countryBlockerMessage" class="country-blocker-message"></p>
+      {% if support_text != blank and support_url != blank %}
+        <p class="country-blocker-support">
+          <a
+            id="countryBlockerSupportLink"
+            class="country-blocker-support-link"
+            href="{{ support_url }}"
+            rel="nofollow noopener"
+          >{{ support_text }}</a>
+        </p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    "use strict";
+
+    if (window.__countryBlockerInitialized) {
+      return;
+    }
+    window.__countryBlockerInitialized = true;
+
+    if (window.Shopify && window.Shopify.designMode) {
+      console.info("Country Blocker app embed is disabled in the theme editor preview.");
+      return;
+    }
+
+    const overlay = document.getElementById("countryBlockerOverlay");
+    const messageNode = document.getElementById("countryBlockerMessage");
+    const supportLink = document.getElementById("countryBlockerSupportLink");
+
+    if (!overlay || !messageNode) {
+      return;
+    }
+
+    const rules = normalizeRules({{ rules_value | json }});
+    if (!rules.length) {
+      return;
+    }
+
+    const abortController = new AbortController();
+    const timeoutId = window.setTimeout(() => abortController.abort(), 5000);
+
+    fetch("https://api.country.is/", {
+      method: "GET",
+      mode: "cors",
+      credentials: "omit",
+      signal: abortController.signal,
+      cache: "no-store",
+    })
+      .then((response) => {
+        window.clearTimeout(timeoutId);
+        if (!response.ok) {
+          throw new Error(`Country lookup failed with status ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        const countryCode = (data && typeof data.country === "string") ? data.country.trim().toUpperCase() : "";
+        if (!countryCode) {
+          return;
+        }
+
+        const matchedRule = findMatchingRule(countryCode, rules);
+        if (!matchedRule) {
+          return;
+        }
+
+        showBlocker(matchedRule, countryCode);
+      })
+      .catch((error) => {
+        if (error.name === "AbortError") {
+          console.warn("Country Blocker lookup timed out.");
+        } else {
+          console.warn("Country Blocker lookup error:", error);
+        }
+      });
+
+    function normalizeRules(rawValue) {
+      if (!rawValue) {
+        return [];
+      }
+
+      let parsedValue = rawValue;
+      if (typeof rawValue === "string") {
+        try {
+          parsedValue = JSON.parse(rawValue);
+        } catch (error) {
+          console.warn("Unable to parse country blocker metafield value:", error);
+          parsedValue = [];
+        }
+      }
+
+      if (!Array.isArray(parsedValue)) {
+        return [];
+      }
+
+      return parsedValue
+        .map((rule) => {
+          if (!rule) {
+            return null;
+          }
+
+          const countries = Array.isArray(rule.countries) ? rule.countries : [];
+          const normalizedCountries = countries
+            .map((code) => (typeof code === "string" ? code.trim().toUpperCase() : ""))
+            .filter(Boolean);
+
+          const message = typeof rule.message === "string" ? rule.message.trim() : "";
+          const enabled = typeof rule.enabled === "boolean" ? rule.enabled : true;
+
+          if (!enabled || !normalizedCountries.length || !message) {
+            return null;
+          }
+
+          return {
+            countries: normalizedCountries,
+            message,
+          };
+        })
+        .filter(Boolean);
+    }
+
+    function findMatchingRule(countryCode, rulesList) {
+      const normalizedCode = typeof countryCode === "string" ? countryCode.trim().toUpperCase() : "";
+      if (!normalizedCode) {
+        return null;
+      }
+
+      return rulesList.find((rule) => rule.countries.includes(normalizedCode)) || null;
+    }
+
+    function showBlocker(rule, countryCode) {
+      if (!overlay || !messageNode) {
+        return;
+      }
+
+      const defaultMessage = "This store is not available in your region.";
+      const finalMessage = rule.message || defaultMessage;
+
+      messageNode.textContent = finalMessage;
+      overlay.setAttribute("aria-hidden", "false");
+      overlay.style.display = "flex";
+
+      document.documentElement.dataset.countryBlocker = countryCode;
+      document.documentElement.style.overflow = "hidden";
+
+      if (supportLink && supportLink.href) {
+        supportLink.setAttribute("tabindex", "0");
+      }
+    }
+  })();
+</script>
+
+<style>
+  .country-blocker-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(17, 24, 39, 0.88);
+    backdrop-filter: blur(4px);
+    z-index: 99999;
+  }
+
+  .country-blocker-dialog {
+    max-width: min(560px, 100%);
+    width: 100%;
+  }
+
+  .country-blocker-card {
+    background: #ffffff;
+    color: #111827;
+    border-radius: 18px;
+    padding: clamp(24px, 5vw, 36px);
+    box-shadow:
+      0 24px 60px rgba(15, 23, 42, 0.25),
+      0 2px 10px rgba(15, 23, 42, 0.15);
+    text-align: center;
+  }
+
+  .country-blocker-heading {
+    margin: 0 0 16px;
+    font-size: clamp(22px, 2.4vw, 28px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .country-blocker-message {
+    margin: 0;
+    font-size: clamp(15px, 2vw, 18px);
+    line-height: 1.6;
+    white-space: pre-line;
+  }
+
+  .country-blocker-support {
+    margin: 20px 0 0;
+    font-size: 15px;
+  }
+
+  .country-blocker-support-link {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .country-blocker-support-link:hover,
+  .country-blocker-support-link:focus {
+    text-decoration: underline;
+    outline: none;
+  }
+
+  @media (max-width: 600px) {
+    .country-blocker-card {
+      padding: clamp(20px, 6vw, 28px);
+    }
+
+    .country-blocker-heading {
+      font-size: clamp(20px, 6vw, 24px);
+    }
+
+    .country-blocker-message {
+      font-size: clamp(14px, 4.5vw, 16px);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Country Blocker",
+  "target": "body",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Blocks storefront access for visitors from selected countries based on Country Blocker rules managed in the app admin."
+    },
+    {
+      "type": "text",
+      "id": "heading_text",
+      "label": "Heading",
+      "default": "We're not available in your region"
+    },
+    {
+      "type": "text",
+      "id": "support_text",
+      "label": "Support link text",
+      "default": "Contact support"
+    },
+    {
+      "type": "url",
+      "id": "support_url",
+      "label": "Support link URL"
+    }
+  ]
+}
+{% endschema %}

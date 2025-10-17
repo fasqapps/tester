@@ -1,0 +1,160 @@
+
+
+{% render 'country-redirect-popup', block: block %}
+
+{% schema %}
+{
+  "name": "Country Redirect",
+  "target": "body",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "This app embed shows a popup to visitors, allowing them to select their country and be redirected to the appropriate store or URL. Configure your redirect rules in the app admin."
+    },
+    {
+      "type": "text",
+      "id": "heading_text",
+      "label": "Heading",
+      "default": "🌍 Choose Your Region"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading_text",
+      "label": "Subheading",
+      "default": "Select your country to get the best shopping experience"
+    },
+    {
+      "type": "select",
+      "id": "design_style",
+      "label": "Popup design",
+      "default": "classic",
+      "options": [
+        { "value": "classic", "label": "Classic light" },
+        { "value": "modern-gradient", "label": "Modern gradient" },
+        { "value": "glass", "label": "Glassmorphism" },
+        { "value": "dark", "label": "Dark mode" },
+        { "value": "minimal", "label": "Minimal borderless" },
+        { "value": "split", "label": "Split accent" },
+        { "value": "vibrant", "label": "Vibrant accent" },
+        { "value": "elevated", "label": "Elevated card" },
+        { "value": "button-grid", "label": "Country buttons (grid)" },
+        { "value": "button-pill", "label": "Country buttons (pills)" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "primary_color",
+      "label": "Selector primary color",
+      "default": "#2563eb"
+    },
+    {
+      "type": "color",
+      "id": "secondary_color",
+      "label": "Selector secondary color",
+      "default": "#111827"
+    },
+    {
+      "type": "color",
+      "id": "button_background_color",
+      "label": "Country button background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Country button text",
+      "default": "#111827"
+    },
+   
+    {
+      "type": "color",
+      "id": "select_background_color",
+      "label": "Selector background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "select_text_color",
+      "label": "Selector text",
+      "default": "#111827"
+    },
+    {
+      "type": "color",
+      "id": "select_border_color",
+      "label": "Selector border",
+      "default": "#d1d5db"
+    },
+    {
+      "type": "color",
+      "id": "select_focus_ring_color",
+      "label": "Selector focus ring",
+      "default": "#2563eb"
+    },
+    {
+      "type": "color",
+      "id": "button_border_color",
+      "label": "Country button border",
+      "default": "#d1d5db"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_background_color",
+      "label": "Country button hover background",
+      "default": "#f3f4f6"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_border_color",
+      "label": "Country button hover border",
+      "default": "#2563eb"
+    },
+    {
+      "type": "color",
+      "id": "button_focus_ring_color",
+      "label": "Country button focus ring",
+      "default": "#2563eb"
+    },
+    {
+      "type": "color",
+      "id": "button_subtext_color",
+      "label": "Country button subtext",
+      "default": "#6b7280"
+    },
+    {
+      "type": "color",
+      "id": "button_icon_color",
+      "label": "Country button arrow color",
+      "default": "#2563eb"
+    },
+    {
+      "type": "color",
+      "id": "highlight_background_color",
+      "label": "Selected country background",
+      "default": "#eff6ff"
+    },
+    {
+      "type": "color",
+      "id": "highlight_border_color",
+      "label": "Selected country border",
+      "default": "#bfdbfe"
+    },
+    {
+      "type": "color",
+      "id": "highlight_text_color",
+      "label": "Selected country text",
+      "default": "#1d4ed8"
+    },
+    {
+      "type": "range",
+      "id": "delay_seconds",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Popup delay",
+      "default": 1,
+      "info": "Delay before showing the popup (in seconds)"
+    }
+  ]
+}
+{% endschema %}
